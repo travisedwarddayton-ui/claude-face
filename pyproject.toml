@@ -1,0 +1,39 @@
+[project]
+name = "claude-face"
+version = "0.1.0"
+description = "A realtime glowing-orb avatar + voice loop for Claude Code"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # audio I/O
+    "sounddevice>=0.4.7",
+    "soundfile>=0.12.1",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    # ears: VAD + STT
+    "silero-vad>=5.1",
+    "faster-whisper>=1.0.3",
+    # voice: TTS
+    "kokoro-onnx>=0.4.0",
+    # affect: emotion classification
+    "transformers>=4.44",
+    "torch>=2.3",
+    # face: GPU render -> virtual camera
+    "moderngl>=5.10",
+    "pyvirtualcam>=0.11",
+    "Pillow>=10.0",
+    # orchestration
+    "langgraph>=0.2.0",
+    "pydantic>=2.7",
+    "rich>=13.7",
+]
+
+[tool.uv]
+# onnxruntime-gpu for kokoro + silero on the 4090
+override-dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["claude_face"]
